@@ -34,8 +34,8 @@ function configurar() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (ss.getSheetByName('Resumo')) return;
   ss.insertSheet('Resumo').getRange('A1').setFormula(
-    '=QUERY(' + ABA + '!B:C; "select B, count(C), avg(C) where B is not null group by B ' +
-    'label B \'Turma\', count(C) \'Respostas\', avg(C) \'Média\'"; 1)'
+    '=IFERROR(QUERY(' + ABA + '!B:C; "select B, count(C), avg(C) where B is not null group by B ' +
+    'label B \'Turma\', count(C) \'Respostas\', avg(C) \'Média\'"; 1); "Sem respostas ainda")'
   );
 }
 

@@ -26,7 +26,7 @@ Com a URL vazia nada é salvo: no seu computador a tela final aparece só para c
 
 ## 3. Publicar
 
-Arraste a pasta `feedback-aulas` para https://app.netlify.com/drop e envie o link para as turmas. A pasta não contém senhas.
+O site está no GitHub Pages: https://karlosmiguell.github.io/feedback-aulas/. Para atualizar, faça commit e `git push` na branch `main`.
 
 ## 4. Conferir antes de enviar
 
