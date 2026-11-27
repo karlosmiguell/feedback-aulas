@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback das aulas · Prof. Karlos</title>
+  <meta name="description" content="Pesquisa anônima sobre as aulas do Prof. Karlos.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="fiap-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="fiap-logo.png" alt="FIAP" width="132" height="66">
+    <h1>Feedback das aulas <strong>Prof. Karlos</strong></h1>
+  </header>
+
+  <main>
+    <section class="cartao intro">
+      <p><b>Turma, chegou o momento para entender o que funcionou e o que faltou na sua jornada.</b></p>
+      <p>Vou usar as respostas para melhorar as aulas, os projetos e as avaliações das próximas turmas.</p>
+      <p>A pesquisa é <b>anônima</b>. Só vou pedir a turma, então podem falar com sinceridade.</p>
+      <img class="gif" src="https://media.giphy.com/media/rMEJyjch7L1tlRlCl3/giphy.gif" alt="Gatinho fazendo joia">
+    </section>
+
+    <noscript><p class="cartao">Ative o JavaScript para responder a pesquisa.</p></noscript>
+
+    <form id="form" novalidate>
+      <fieldset class="cartao" id="q-turma">
+        <legend>Qual é a sua turma? <em>obrigatório</em></legend>
+        <div id="turmas" class="turmas"></div>
+      </fieldset>
+
+      <div id="perguntas" hidden>
+        <h2>Todo mundo responde</h2>
+
+        <fieldset class="cartao" id="q-nota">
+          <legend>1. De 0 a 5, como você avalia a disciplina? <em>obrigatório</em></legend>
+          <div id="notas" class="opcoes"></div>
+        </fieldset>
+
+        <div class="cartao">
+          <label for="aulas">2. O que você achou das aulas?</label>
+          <p class="ajuda">Vale citar uma explicação, uma prática ou aquele momento em que você pensou: “Finalmente entendi!”</p>
+          <textarea id="aulas" name="aulas" maxlength="2000" rows="4"></textarea>
+        </div>
+
+        <fieldset class="cartao" id="q-claros">
+          <legend>3. Os combinados sobre prazos, entregas e avaliações ficaram claros? <em>obrigatório</em></legend>
+          <div class="tres" data-nome="claros"></div>
+        </fieldset>
+
+        <fieldset class="cartao" id="q-cumpridos">
+          <legend>4. Na sua percepção, cumprimos o que combinamos ao longo do semestre? <em>obrigatório</em></legend>
+          <div class="tres" data-nome="cumpridos"></div>
+          <label for="cumpridos_obs" class="ajuda">Se quiser, conte o que aconteceu.</label>
+          <textarea id="cumpridos_obs" name="cumpridos_obs" maxlength="2000" rows="3"></textarea>
+        </fieldset>
+
+        <div class="cartao">
+          <label for="conhecimento">5. Que conhecimento ou habilidade você leva da disciplina?</label>
+          <p class="ajuda">Se já usou em um projeto, estágio, trabalho ou até para ajudar um colega, conta como foi!</p>
+          <textarea id="conhecimento" name="conhecimento" maxlength="2000" rows="4"></textarea>
+        </div>
+
+        <div class="cartao">
+          <label for="faltou">6. O que ficou faltando?</label>
+          <p class="ajuda">Pode ser um assunto, mais tempo de prática, exemplos, apoio para tirar dúvidas ou algo que merecia uma explicação mais devagar.</p>
+          <textarea id="faltou" name="faltou" maxlength="2000" rows="4"></textarea>
+        </div>
+
+        <div class="cartao">
+          <label for="mudaria">7. Se você pudesse fazer uma atualização nas minhas aulas, o que mudaria e o que manteria?</label>
+          <p class="ajuda">Pode mandar o patch do professor.</p>
+          <textarea id="mudaria" name="mudaria" maxlength="2000" rows="4"></textarea>
+        </div>
+
+        <div id="bloco"></div>
+
+        <h2>Antes de ir…</h2>
+        <div class="cartao">
+          <label for="recado">Tem algum recado que você queria deixar para o professor?</label>
+          <p class="ajuda">Vale uma crítica, uma lembrança, um agradecimento ou até uma legenda de meme. Esse campo é opcional.</p>
+          <textarea id="recado" name="recado" maxlength="2000" rows="4"></textarea>
+        </div>
+
+        <p class="ajuda">Para manter o anonimato, não escreva seu nome, RM ou e-mail nas respostas.</p>
+        <p id="erro" class="erro" role="alert" hidden></p>
+        <button type="submit" id="enviar">Enviar feedback</button>
+      </div>
+    </form>
+
+    <section id="fim" class="cartao fim" hidden tabindex="-1">
+      <h2 id="fim-titulo">Feedback enviado!</h2>
+      <div id="gif"></div>
+      <p>Obrigado por cada pergunta, por cada tentativa e pelas risadas que fizeram parte das nossas aulas. <b>Se um dia vocês duvidarem do quanto são capazes, lembrem de algo que parecia impossível no começo do curso e que hoje vocês conseguem fazer. Eu tive a sorte de acompanhar um pedaço dessa caminhada e vou torcer muito pelo que vocês ainda vão construir.</b></p>
+      <p>Um grande abraço,<br><b>Prof. Karlos</b></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

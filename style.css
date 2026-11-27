@@ -1,0 +1,62 @@
+/* Identidade inspirada na FIAP: fundo escuro, magenta e tipografia geométrica */
+:root {
+  --fundo: #0b0b0d; --cartao: #18181c; --campo: #0f0f12;
+  --texto: #f5f5f7; --muted: #b0b0ba; --linha: #2e2e35;
+  --rosa: #ff1464; --rosa-escuro: #d90f54; --erro: #ff9a8f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--texto); min-height: 100vh;
+  font: 16px/1.6 "Montserrat", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 45% at 100% 0%, rgba(255, 20, 100, .20), transparent 70%) fixed,
+    var(--fundo);
+}
+header, main { max-width: 720px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: center; gap: 16px; }
+header img { flex: none; width: 96px; height: auto; object-fit: contain; }
+h1 { margin: 0; padding-left: 16px; border-left: 1px solid var(--linha); font-size: 18px; font-weight: 300; text-transform: uppercase; letter-spacing: .06em; }
+h1 strong { display: block; font-weight: 800; color: var(--rosa); }
+h2 { font-size: 18px; margin: 28px 0 12px; }
+p { margin: 0 0 10px; }
+a { color: var(--rosa); }
+
+.cartao { display: block; background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 20px; margin: 0 0 16px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.cartao { border: 1px solid var(--linha); padding: 20px; margin-bottom: 16px; }
+/* o legend flutuado fica dentro do cartão, e não cortando a borda */
+legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; }
+legend + * { clear: both; }
+legend, label[for]:not(.ajuda) { font-weight: 700; }
+label[for] { display: block; }
+legend em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.faltando { border-color: var(--rosa) !important; box-shadow: 0 0 0 1px var(--rosa); }
+.ajuda { color: var(--muted); font-size: 14px; }
+label.ajuda { margin-top: 14px; }
+blockquote { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--rosa); background: rgba(255, 20, 100, .08); }
+
+.turmas { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.opcoes { display: grid; gap: 8px; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opcao { position: relative; cursor: pointer; }
+.opcao input { position: absolute; opacity: 0; }
+.opcao span { display: block; height: 100%; padding: 12px 14px; background: var(--campo); border: 1px solid var(--linha); border-radius: 6px; }
+.turmas span, .tres span { text-align: center; font-weight: 600; }
+#notas b { display: inline-block; min-width: 1.4em; color: var(--rosa); font-size: 18px; }
+.opcao:hover span { border-color: var(--rosa); }
+.opcao input:checked + span { background: var(--rosa-escuro); border-color: var(--rosa-escuro); color: #fff; }
+#notas input:checked + span b { color: #fff; }
+.opcao input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+textarea { display: block; width: 100%; margin-top: 8px; padding: 12px; font: inherit; color: var(--texto); background: var(--campo); border: 1px solid var(--linha); border-radius: 6px; resize: vertical; }
+textarea:focus { outline: 2px solid var(--rosa); outline-offset: 0; }
+button { width: 100%; padding: 16px; margin-bottom: 32px; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--rosa-escuro); border: 0; border-radius: 6px; cursor: pointer; }
+button:hover { background: var(--rosa); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: wait; }
+.erro { color: var(--erro); font-weight: 600; }
+.fim h2 { margin-top: 0; }
+.gif { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 8px; border-radius: 6px; }
+.intro .gif { max-width: 240px; }
